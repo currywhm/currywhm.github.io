@@ -32,14 +32,14 @@ export default function RegisterPage() {
     <div className="min-h-screen flex items-center justify-center px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold font-mono text-cyber-accent">WIKI<span className="text-cyber-text">BLOG</span></h1>
-          <p className="text-cyber-muted mt-2 text-sm">知识共享平台</p>
+          <h1 className="text-3xl font-bold font-mono" style={{ color: 'var(--color-accent)' }}>CIB<span style={{ color: 'var(--color-text)' }}>WIKI</span></h1>
+          <p className="mt-2 text-sm" style={{ color: 'var(--color-muted)' }}>知识共享平台</p>
         </div>
-        <div className="cyber-card p-8">
-          <h2 className="text-xl font-semibold mb-6">创建账户</h2>
+        <div className="p-8 rounded-xl" style={{ background: 'var(--color-card)', border: '1px solid var(--color-border)' }}>
+          <h2 className="text-xl font-semibold mb-6" style={{ color: 'var(--color-text)' }}>创建账户</h2>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm text-cyber-muted mb-1">用户名</label>
+              <label className="block text-sm mb-1" style={{ color: 'var(--color-muted)' }}>用户名</label>
               <input
                 type="text" required minLength={2}
                 className="cyber-input"

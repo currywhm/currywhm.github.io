@@ -12,7 +12,7 @@ export default async function MainLayout({ children }: { children: React.ReactNo
         {children}
       </main>
       <footer className="border-t border-cyber-border py-6 text-center text-cyber-muted text-sm font-mono">
-        <span className="text-cyber-accent">WIKI</span>BLOG &copy; {new Date().getFullYear()}
+        <span className="text-cyber-accent">CIB</span>WIKI &copy; {new Date().getFullYear()}
       </footer>
     </div>
   )

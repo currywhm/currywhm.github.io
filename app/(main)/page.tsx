@@ -17,8 +17,8 @@ export default async function HomePage({ searchParams }: { searchParams: { page?
     <div>
       <div className="mb-10 text-center">
         <h1 className="text-4xl font-bold font-mono mb-2">
-          <span className="text-cyber-accent">WIKI</span>
-          <span className="text-cyber-text">BLOG</span>
+          <span className="text-cyber-accent">CIB</span>
+          <span className="text-cyber-text">WIKI</span>
         </h1>
         <p className="text-cyber-muted mb-6">知识共享 · 协作创作 · 智能搜索</p>
         <div className="max-w-xl mx-auto">

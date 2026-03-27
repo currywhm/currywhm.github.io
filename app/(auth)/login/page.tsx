@@ -29,17 +29,17 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
+    <div className="min-h-screen flex items-center justify-center px-4" style={{ background: 'var(--color-bg)' }}>
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold font-mono text-cyber-accent">WIKI<span className="text-cyber-text">BLOG</span></h1>
-          <p className="text-cyber-muted mt-2 text-sm">知识共享平台</p>
+          <h1 className="text-3xl font-bold font-mono" style={{ color: 'var(--color-accent)' }}>CIB<span style={{ color: 'var(--color-text)' }}>WIKI</span></h1>
+          <p className="mt-2 text-sm" style={{ color: 'var(--color-muted)' }}>知识共享平台</p>
         </div>
-        <div className="cyber-card p-8">
-          <h2 className="text-xl font-semibold mb-6">登录账户</h2>
+        <div className="p-8 rounded-xl" style={{ background: 'var(--color-card)', border: '1px solid var(--color-border)' }}>
+          <h2 className="text-xl font-semibold mb-6" style={{ color: 'var(--color-text)' }}>登录账户</h2>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm text-cyber-muted mb-1">邮箱</label>
+              <label className="block text-sm mb-1" style={{ color: 'var(--color-muted)' }}>邮箱</label>
               <input
                 type="email" required
                 className="cyber-input"
@@ -49,7 +49,7 @@ export default function LoginPage() {
               />
             </div>
             <div>
-              <label className="block text-sm text-cyber-muted mb-1">密码</label>
+              <label className="block text-sm mb-1" style={{ color: 'var(--color-muted)' }}>密码</label>
               <input
                 type="password" required
                 className="cyber-input"
@@ -58,13 +58,18 @@ export default function LoginPage() {
                 placeholder="••••••••"
               />
             </div>
-            <button type="submit" disabled={loading} className="cyber-btn-primary w-full mt-2 disabled:opacity-50">
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full mt-2 py-2 rounded-md font-medium disabled:opacity-50 transition-all"
+              style={{ background: 'var(--color-accent)', color: 'var(--color-bg)' }}
+            >
               {loading ? '登录中...' : '登录'}
             </button>
           </form>
-          <p className="text-center text-sm text-cyber-muted mt-6">
+          <p className="text-center text-sm mt-6" style={{ color: 'var(--color-muted)' }}>
             没有账户？{' '}
-            <Link href="/register" className="text-cyber-accent hover:underline">立即注册</Link>
+            <Link href="/register" className="hover:underline" style={{ color: 'var(--color-accent)' }}>立即注册</Link>
           </p>
         </div>
       </div>

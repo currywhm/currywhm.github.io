@@ -20,18 +20,22 @@ enum DocStatus {
 }
 
 model User {
-  id            String    @id @default(cuid())
+  id            String     @id @default(cuid())
   name          String
-  email         String    @unique
+  email         String     @unique
   password      String
   avatar        String?
   bio           String?
-  role          Role      @default(VIEWER)
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  role          Role       @default(VIEWER)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
   docs          Doc[]
   likes         Like[]
   sessions      Session[]
+  comments      Comment[]
+  reposts       Repost[]
+  bookmarks     Bookmark[]
+  notifications Notification[]
 }
 
 model Session {
@@ -43,22 +47,25 @@ model Session {
 }
 
 model Doc {
-  id          String    @id @default(cuid())
+  id          String     @id @default(cuid())
   title       String
-  slug        String    @unique
-  content     String    @db.Text
+  slug        String     @unique
+  content     String     @db.Text
   excerpt     String?
   coverImage  String?
-  status      DocStatus @default(DRAFT)
+  status      DocStatus  @default(DRAFT)
   authorId    String
-  viewCount   Int       @default(0)
-  shareCount  Int       @default(0)
+  viewCount   Int        @default(0)
+  shareCount  Int        @default(0)
   tags        Tag[]
   likes       Like[]
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  comments    Comment[]
+  reposts     Repost[]
+  bookmarks   Bookmark[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
   publishedAt DateTime?
-  author      User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  author      User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
 
   @@index([slug])
   @@index([authorId])
@@ -80,6 +87,61 @@ model Like {
   doc    Doc    @relation(fields: [docId], references: [id], onDelete: Cascade)
 
   @@unique([userId, docId])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  content   String   @db.Text
+  userId    String
+  docId     String
+  parentId  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  doc       Doc      @relation(fields: [docId], references: [id], onDelete: Cascade)
+  parent    Comment? @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   Comment[] @relation("CommentReplies")
+
+  @@index([docId])
+}
+
+model Repost {
+  id        String   @id @default(cuid())
+  userId    String
+  docId     String
+  note      String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  doc       Doc      @relation(fields: [docId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, docId])
+  @@index([userId])
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  userId    String
+  docId     String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  doc       Doc      @relation(fields: [docId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, docId])
+  @@index([userId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String   // comment | repost | bookmark | like
+  actorName String
+  docTitle  String
+  docSlug   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read])
 }
 
 model Upload {
