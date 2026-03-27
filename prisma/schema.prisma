@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+enum DocStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String
+  email         String    @unique
+  password      String
+  avatar        String?
+  bio           String?
+  role          Role      @default(VIEWER)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  docs          Doc[]
+  likes         Like[]
+  sessions      Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Doc {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique
+  content     String    @db.Text
+  excerpt     String?
+  coverImage  String?
+  status      DocStatus @default(DRAFT)
+  authorId    String
+  viewCount   Int       @default(0)
+  shareCount  Int       @default(0)
+  tags        Tag[]
+  likes       Like[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  publishedAt DateTime?
+  author      User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([slug])
+  @@index([authorId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Tag {
+  id   String @id @default(cuid())
+  name String @unique
+  docs Doc[]
+}
+
+model Like {
+  id     String @id @default(cuid())
+  userId String
+  docId  String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  doc    Doc    @relation(fields: [docId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, docId])
+}
+
+model Upload {
+  id        String   @id @default(cuid())
+  filename  String
+  path      String
+  mimeType  String
+  size      Int
+  createdAt DateTime @default(now())
+}
